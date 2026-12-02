@@ -38,9 +38,7 @@ export const registerValidation = [
     .isLength({ min: 10, max: 20 })
     .withMessage("Please provide a valid phone number.")
     .matches(/^\+?[0-9]{10,19}$/)
-    .withMessage(
-      "Phone number must contain only digits and an optional leading +.",
-    ),
+    .withMessage("Phone number must contain only digits and an optional leading +."),
 
   body("password")
     .notEmpty()
@@ -86,18 +84,18 @@ export const loginValidation = [
 // -----------------------------------------
 
 export const refreshTokenValidation = [
-    body("refreshToken")
-        .notEmpty()
-        .withMessage("Refresh token is required.")
-        .bail()
-        .isString()
-        .withMessage("Refresh token must be a string.")
-        .bail()
-        .isLength({ min: 128, max: 128 })
-        .withMessage("Invalid refresh token format.")
-        .bail()
-        .matches(/^[a-f0-9]{128}$/)
-        .withMessage("Invalid refresh token format."),
+  body("refreshToken")
+    .notEmpty()
+    .withMessage("Refresh token is required.")
+    .bail()
+    .isString()
+    .withMessage("Refresh token must be a string.")
+    .bail()
+    .isLength({ min: 128, max: 128 })
+    .withMessage("Invalid refresh token format.")
+    .bail()
+    .matches(/^[a-f0-9]{128}$/)
+    .withMessage("Invalid refresh token format."),
 ];
 
 // -----------------------------------------

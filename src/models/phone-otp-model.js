@@ -11,50 +11,50 @@ import { DataTypes } from "sequelize";
 import sequelize from "../config/database.js";
 
 const PhoneOtp = sequelize.define(
-    "PhoneOtp",
-    {
-        id: {
-            type: DataTypes.UUID,
-            defaultValue: DataTypes.UUIDV4,
-            primaryKey: true,
-            allowNull: false
-        },
-
-        userId: {
-            type: DataTypes.UUID,
-            allowNull: false
-        },
-
-        phone: {
-            type: DataTypes.STRING(20),
-            allowNull: false
-        },
-
-        otpHash: {
-            type: DataTypes.STRING(255),
-            allowNull: false
-        },
-
-        expiresAt: {
-            type: DataTypes.DATE,
-            allowNull: false
-        },
-
-        attempts: {
-            type: DataTypes.INTEGER,
-            allowNull: false,
-            defaultValue: 0
-        },
-
-        usedAt: {
-            type: DataTypes.DATE,
-            allowNull: true
-        }
+  "PhoneOtp",
+  {
+    id: {
+      type: DataTypes.UUID,
+      defaultValue: DataTypes.UUIDV4,
+      primaryKey: true,
+      allowNull: false,
     },
-    {
-        tableName: "PhoneOtps",
-        timestamps: true
-    }
+
+    userId: {
+      type: DataTypes.UUID,
+      allowNull: false,
+    },
+
+    phone: {
+      type: DataTypes.STRING(20),
+      allowNull: false,
+    },
+
+    otpHash: {
+      type: DataTypes.STRING(255),
+      allowNull: false,
+    },
+
+    expiresAt: {
+      type: DataTypes.DATE,
+      allowNull: false,
+    },
+
+    attempts: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      defaultValue: 0,
+    },
+
+    usedAt: {
+      type: DataTypes.DATE,
+      allowNull: true,
+    },
+  },
+  {
+    tableName: "PhoneOtps",
+    timestamps: true,
+  },
 );
 
 export default PhoneOtp;

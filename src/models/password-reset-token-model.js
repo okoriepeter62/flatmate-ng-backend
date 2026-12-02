@@ -11,40 +11,40 @@ import { DataTypes } from "sequelize";
 import sequelize from "../config/database.js";
 
 const PasswordResetToken = sequelize.define(
-    "PasswordResetToken",
-    {
-        id: {
-            type: DataTypes.UUID,
-            defaultValue: DataTypes.UUIDV4,
-            primaryKey: true,
-            allowNull: false
-        },
-
-        userId: {
-            type: DataTypes.UUID,
-            allowNull: false
-        },
-
-        tokenHash: {
-            type: DataTypes.STRING(255),
-            allowNull: false,
-            unique: true
-        },
-
-        expiresAt: {
-            type: DataTypes.DATE,
-            allowNull: false
-        },
-
-        usedAt: {
-            type: DataTypes.DATE,
-            allowNull: true
-        }
+  "PasswordResetToken",
+  {
+    id: {
+      type: DataTypes.UUID,
+      defaultValue: DataTypes.UUIDV4,
+      primaryKey: true,
+      allowNull: false,
     },
-    {
-        tableName: "PasswordResetTokens",
-        timestamps: true
-    }
+
+    userId: {
+      type: DataTypes.UUID,
+      allowNull: false,
+    },
+
+    tokenHash: {
+      type: DataTypes.STRING(255),
+      allowNull: false,
+      unique: true,
+    },
+
+    expiresAt: {
+      type: DataTypes.DATE,
+      allowNull: false,
+    },
+
+    usedAt: {
+      type: DataTypes.DATE,
+      allowNull: true,
+    },
+  },
+  {
+    tableName: "PasswordResetTokens",
+    timestamps: true,
+  },
 );
 
 export default PasswordResetToken;

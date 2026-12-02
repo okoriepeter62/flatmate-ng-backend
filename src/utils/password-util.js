@@ -13,23 +13,20 @@ import bcrypt from "bcryptjs";
  * This helps make login timing more consistent
  * when an email address does not exist.
  */
-const dummyPasswordHashPromise = bcrypt.hash(
-    "FlatmateNG-dummy-password-not-for-login",
-    12
-);
+const dummyPasswordHashPromise = bcrypt.hash("FlatmateNG-dummy-password-not-for-login", 12);
 
 /**
  * Hash a password before storing it in the database.
  */
 export const hashPassword = async (password) => {
-    return await bcrypt.hash(password, 12);
+  return await bcrypt.hash(password, 12);
 };
 
 /**
  * Compare a supplied password with its stored hash.
  */
 export const comparePassword = async (password, hashedPassword) => {
-    return await bcrypt.compare(password, hashedPassword);
+  return await bcrypt.compare(password, hashedPassword);
 };
 
 /**
@@ -37,7 +34,7 @@ export const comparePassword = async (password, hashedPassword) => {
  * cannot be found during login.
  */
 export const performDummyPasswordComparison = async (password) => {
-    const dummyHash = await dummyPasswordHashPromise;
+  const dummyHash = await dummyPasswordHashPromise;
 
-    return await bcrypt.compare(password, dummyHash);
+  return await bcrypt.compare(password, dummyHash);
 };

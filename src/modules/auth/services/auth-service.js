@@ -23,10 +23,7 @@ import {
 
 import { generateAccessToken } from "../../../utils/token-util.js";
 
-import {
-  generateRefreshToken,
-  hashRefreshToken,
-} from "../../../utils/refresh-token-util.js";
+import { generateRefreshToken, hashRefreshToken } from "../../../utils/refresh-token-util.js";
 
 import { createEmailVerificationToken } from "./email-verification-service.js";
 
@@ -59,17 +56,11 @@ export const registerUser = async ({
   acceptPrivacyPolicy,
 }) => {
   if (!fullName || !email || !phone || !password) {
-    throw new AppError(
-      "All required registration fields must be provided.",
-      400,
-    );
+    throw new AppError("All required registration fields must be provided.", 400);
   }
 
   if (acceptTerms !== true || acceptPrivacyPolicy !== true) {
-    throw new AppError(
-      "You must accept the Terms and Privacy Policy to register.",
-      400,
-    );
+    throw new AppError("You must accept the Terms and Privacy Policy to register.", 400);
   }
 
   const normalizedEmail = email.trim().toLowerCase();
@@ -113,10 +104,7 @@ export const registerUser = async ({
         { transaction },
       );
 
-      const emailVerification = await createEmailVerificationToken(
-        user.id,
-        transaction,
-      );
+      const emailVerification = await createEmailVerificationToken(user.id, transaction);
 
       return {
         user,
@@ -131,10 +119,7 @@ export const registerUser = async ({
   } catch (error) {
     // Handle duplicate email/phone race conditions.
     if (error.name === "SequelizeUniqueConstraintError") {
-      throw new AppError(
-        "Email address or phone number is already registered.",
-        409,
-      );
+      throw new AppError("Email address or phone number is already registered.", 409);
     }
 
     throw error;
@@ -296,10 +281,7 @@ export const refreshUserToken = async (submittedToken) => {
   });
 
   if (result.reused) {
-    throw new AppError(
-      "Refresh token reuse detected. Please log in again.",
-      401,
-    );
+    throw new AppError("Refresh token reuse detected. Please log in again.", 401);
   }
 
   return {
@@ -385,10 +367,7 @@ export const selectUserType = async (userId, userType) => {
   const allowedUserTypes = ["ROOM_SEEKER", "ROOM_HAVER"];
 
   if (!allowedUserTypes.includes(userType)) {
-    throw new AppError(
-      "Invalid user type. Select ROOM_SEEKER or ROOM_HAVER.",
-      400,
-    );
+    throw new AppError("Invalid user type. Select ROOM_SEEKER or ROOM_HAVER.", 400);
   }
 
   return sequelize.transaction(async (transaction) => {

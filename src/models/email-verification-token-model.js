@@ -11,40 +11,40 @@ import { DataTypes } from "sequelize";
 import sequelize from "../config/database.js";
 
 const EmailVerificationToken = sequelize.define(
-    "EmailVerificationToken",
-    {
-        id: {
-            type: DataTypes.UUID,
-            defaultValue: DataTypes.UUIDV4,
-            primaryKey: true,
-            allowNull: false
-        },
-
-        userId: {
-            type: DataTypes.UUID,
-            allowNull: false
-        },
-
-        tokenHash: {
-            type: DataTypes.STRING(255),
-            allowNull: false,
-            unique: true
-        },
-
-        expiresAt: {
-            type: DataTypes.DATE,
-            allowNull: false
-        },
-
-        usedAt: {
-            type: DataTypes.DATE,
-            allowNull: true
-        }
+  "EmailVerificationToken",
+  {
+    id: {
+      type: DataTypes.UUID,
+      defaultValue: DataTypes.UUIDV4,
+      primaryKey: true,
+      allowNull: false,
     },
-    {
-        tableName: "EmailVerificationTokens",
-        timestamps: true
-    }
+
+    userId: {
+      type: DataTypes.UUID,
+      allowNull: false,
+    },
+
+    tokenHash: {
+      type: DataTypes.STRING(255),
+      allowNull: false,
+      unique: true,
+    },
+
+    expiresAt: {
+      type: DataTypes.DATE,
+      allowNull: false,
+    },
+
+    usedAt: {
+      type: DataTypes.DATE,
+      allowNull: true,
+    },
+  },
+  {
+    tableName: "EmailVerificationTokens",
+    timestamps: true,
+  },
 );
 
 export default EmailVerificationToken;

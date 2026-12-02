@@ -21,31 +21,26 @@ import AppError from "../utils/app-error.js";
  * authorizeRoles("ROOM_SEEKER", "ROOM_HAVER")
  */
 const authorizeRoles = (...allowedRoles) => {
-    return (req, res, next) => {
+  return (req, res, next) => {
+    // Ensure the user is authenticated first.
+    if (!req.user) {
+      return next(new AppError("Authentication required.", 401));
+    }
 
-        // Ensure the user is authenticated first.
-        if (!req.user) {
-            return next(
-                new AppError("Authentication required.", 401)
-            );
-        }
+    // Ensure the user has selected an account type.
+    if (!req.user.role) {
+      return next(
+        new AppError("Please select your account type before accessing this resource.", 403),
+      );
+    }
 
-        // Ensure the user has selected an account type.
-        if (!req.user.role) {
-            return next(
-                new AppError("Please select your account type before accessing this resource.", 403)
-            );
-        }
+    // Check whether the user's role is permitted.
+    if (!allowedRoles.includes(req.user.role)) {
+      return next(new AppError("You do not have permission to access this resource.", 403));
+    }
 
-        // Check whether the user's role is permitted.
-        if (!allowedRoles.includes(req.user.role)) {
-            return next(
-                new AppError("You do not have permission to access this resource.", 403)
-            );
-        }
-
-        next();
-    };
+    next();
+  };
 };
 
 export default authorizeRoles;
