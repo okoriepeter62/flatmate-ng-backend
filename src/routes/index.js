@@ -12,6 +12,7 @@
 
 import express from "express";
 import mockRoutes from "../mock/mock-routes.js";
+import authRoutes from "../modules/auth/auth-routes.js";
 
 const router = express.Router();
 
@@ -26,7 +27,24 @@ router.get("/health", (req, res) => {
     });
 });
 
-// Mount temporary mock API routes.
+/**
+ * Real Authentication Routes
+ *
+ * POST   /api/auth/register
+ * POST   /api/auth/login
+ * POST   /api/auth/refresh
+ * POST   /api/auth/logout
+ * GET    /api/auth/me
+ * PATCH  /api/auth/select-user-type
+ */
+router.use("/auth", authRoutes);
+
+/**
+ * Temporary Mock API Routes
+ *
+ * Preserves mock endpoints for modules
+ * that are still being developed.
+ */
 router.use(mockRoutes);
 
 export default router;

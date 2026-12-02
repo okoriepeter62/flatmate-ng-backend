@@ -1,9 +1,21 @@
+/**
+ * Project: Flatmate NG
+ * Developer: Person 1
+ * Module: Express Application
+ *
+ * Purpose:
+ * Configures application-level middleware,
+ * security, routing, and error handling.
+ */
+
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 
 import apiRoutes from "./routes/index.js";
+import errorMiddleware from "./middlewares/error-middleware.js";
+import notFoundMiddleware from "./middlewares/not-found-middleware.js";
 
 const app = express();
 
@@ -43,5 +55,13 @@ app.use("/api", limiter);
  * Central API routes
  */
 app.use("/api", apiRoutes);
+
+/**
+ * Central Error-Handling Middleware
+ *
+ * Must be registered after all routes.
+ */
+app.use(notFoundMiddleware);
+app.use(errorMiddleware);
 
 export default app;
