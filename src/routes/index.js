@@ -13,6 +13,8 @@
 import express from "express";
 import mockRoutes from "../mock/mock-routes.js";
 import authRoutes from "../modules/auth/auth-routes.js";
+import "../models/person4-associations.js";
+import person4Routes from "../modules/person4-routes.js";
 
 const router = express.Router();
 
@@ -38,6 +40,7 @@ router.get("/health", (req, res) => {
  * PATCH  /api/auth/select-user-type
  */
 router.use("/auth", authRoutes);
+router.use(person4Routes);
 
 /**
  * Temporary Mock API Routes
