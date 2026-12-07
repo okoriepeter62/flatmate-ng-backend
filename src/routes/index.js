@@ -13,6 +13,11 @@
 import express from "express";
 import mockRoutes from "../mock/mock-routes.js";
 import authRoutes from "../modules/auth/auth-routes.js";
+import profileRoutes from "../modules/profiles/profile-routes.js";
+import preferenceRoutes from "../modules/preferences/preference-routes.js";
+import lifestyleRoutes from "../modules/lifestyle/lifestyle-routes.js";
+import accommodationRoutes from "../modules/accommodations/accommodation-routes.js";
+import verificationRoutes from "../modules/verifications/verification-routes.js";
 import interestRoutes from "../modules/interests/interest-routes.js";
 import matchingRoutes from "../modules/matching/matching-routes.js";
 
@@ -40,6 +45,11 @@ router.get("/health", (req, res) => {
  * PATCH  /api/auth/select-user-type
  */
 router.use("/auth", authRoutes);
+router.use("/profiles", profileRoutes);
+router.use("/preferences", preferenceRoutes);
+router.use("/lifestyle-preferences", lifestyleRoutes);
+router.use("/accommodations", accommodationRoutes);
+router.use("/verifications", verificationRoutes);
 router.use("/interests", interestRoutes);
 router.use("/matches", matchingRoutes);
 
