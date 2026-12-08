@@ -20,6 +20,7 @@ import accommodationRoutes from "../modules/accommodations/accommodation-routes.
 import verificationRoutes from "../modules/verifications/verification-routes.js";
 import interestRoutes from "../modules/interests/interest-routes.js";
 import matchingRoutes from "../modules/matching/matching-routes.js";
+import recommendationRoutes from "../modules/recommendations/recommendation-routes.js";
 
 const router = express.Router();
 
@@ -52,6 +53,7 @@ router.use("/accommodations", accommodationRoutes);
 router.use("/verifications", verificationRoutes);
 router.use("/interests", interestRoutes);
 router.use("/matches", matchingRoutes);
+router.use("/recommendations", recommendationRoutes);
 
 /**
  * Temporary Mock API Routes
