@@ -13,13 +13,21 @@
 import express from "express";
 import mockRoutes from "../mock/mock-routes.js";
 import authRoutes from "../modules/auth/auth-routes.js";
+
+// Person 2 routes
 import profileRoutes from "../modules/profiles/profile-routes.js";
 import preferenceRoutes from "../modules/preferences/preference-routes.js";
 import lifestyleRoutes from "../modules/lifestyle/lifestyle-routes.js";
 import accommodationRoutes from "../modules/accommodations/accommodation-routes.js";
 import verificationRoutes from "../modules/verifications/verification-routes.js";
+
+// Person 3 routes
 import interestRoutes from "../modules/interests/interest-routes.js";
 import matchingRoutes from "../modules/matching/matching-routes.js";
+
+// Person 4 routes
+import "../models/person4-associations.js";
+import person4Routes from "../modules/person4-routes.js";
 
 const router = express.Router();
 
@@ -36,22 +44,28 @@ router.get("/health", (req, res) => {
 
 /**
  * Real Authentication Routes
- *
- * POST   /api/auth/register
- * POST   /api/auth/login
- * POST   /api/auth/refresh
- * POST   /api/auth/logout
- * GET    /api/auth/me
- * PATCH  /api/auth/select-user-type
  */
 router.use("/auth", authRoutes);
+
+/**
+ * Person 2 Routes
+ */
 router.use("/profiles", profileRoutes);
 router.use("/preferences", preferenceRoutes);
 router.use("/lifestyle-preferences", lifestyleRoutes);
 router.use("/accommodations", accommodationRoutes);
 router.use("/verifications", verificationRoutes);
+
+/**
+ * Person 3 Routes
+ */
 router.use("/interests", interestRoutes);
 router.use("/matches", matchingRoutes);
+
+/**
+ * Person 4 Routes
+ */
+router.use(person4Routes);
 
 /**
  * Temporary Mock API Routes
