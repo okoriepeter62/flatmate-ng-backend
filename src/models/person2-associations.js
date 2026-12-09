@@ -46,9 +46,27 @@ Accommodation.hasMany(AccommodationImage, {
 });
 AccommodationImage.belongsTo(Accommodation, { foreignKey: "accommodationId", as: "accommodation" });
 
-// A user can submit many verification requests over time.
-User.hasMany(Verification, { foreignKey: "userId", as: "verifications" });
-Verification.belongsTo(User, { foreignKey: "userId", as: "user" });
+// Verification submission association
+User.hasMany(Verification, {
+  foreignKey: "userId",
+  as: "verifications",
+});
+
+Verification.belongsTo(User, {
+  foreignKey: "userId",
+  as: "submittedBy",
+});
+
+// Verification reviewer association
+User.hasMany(Verification, {
+  foreignKey: "reviewedBy",
+  as: "reviewedVerifications",
+});
+
+Verification.belongsTo(User, {
+  foreignKey: "reviewedBy",
+  as: "reviewer",
+});
 
 export {
   User,

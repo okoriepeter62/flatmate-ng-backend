@@ -39,28 +39,20 @@ export const sendInterest = async (senderId, receiverId) => {
   if (mutualInterest) {
     const [userOneId, userTwoId] = [senderId, receiverId].sort();
 
-    match = await Match.findOne({
+    const [createdMatch] = await Match.findOrCreate({
       where: { userOneId, userTwoId },
+      defaults: {
+        status: "ACTIVE",
+      },
     });
 
-    if (!match) {
-      match = await Match.create({
-        userOneId,
-        userTwoId,
-        status: "ACTIVE",
-      });
-    }
+    match = createdMatch;
   }
 
   return {
     interest,
     isMutual: Boolean(mutualInterest),
     match,
-  };
-
-  return {
-    interest,
-    isMutual: Boolean(mutualInterest),
   };
 };
 

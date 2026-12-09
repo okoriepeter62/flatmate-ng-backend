@@ -56,5 +56,9 @@ export const getMatchContact = async (matchId, userId) => {
     attributes: ["id", "fullName", "email", "phone"],
   });
 
+  if (!contact) {
+    throw new AppError("Matched user account not found.", 404);
+  }
+
   return contact;
 };
