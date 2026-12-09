@@ -1,1 +1,189 @@
-{"info":{"name":"FlatMate NG - Person 4","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},"variable":[{"key":"baseUrl","value":"http://localhost:5000/api"},{"key":"token","value":"PASTE_ACCESS_TOKEN"},{"key":"targetUserId","value":"PASTE_USER_UUID"},{"key":"reportId","value":"PASTE_REPORT_UUID"},{"key":"notificationId","value":"PASTE_NOTIFICATION_UUID"},{"key":"deviceId","value":"PASTE_DEVICE_UUID"}],"item":[{"name":"Reports","item":[{"name":"Report user","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"reason\":\"SUSPICIOUS_ACTIVITY\",\"description\":\"The user provided misleading accommodation information.\"}"},"url":"{{baseUrl}}/reports/{{targetUserId}}"}},{"name":"My reports","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/reports/me?page=1&limit=10"}}]},{"name":"Blocks","item":[{"name":"Block user","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/blocks/{{targetUserId}}"}},{"name":"List blocked users","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/blocks/me"}},{"name":"Unblock user","request":{"method":"DELETE","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/blocks/{{targetUserId}}"}}]},{"name":"Notifications","item":[{"name":"List notifications","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/notifications"}},{"name":"Mark notification read","request":{"method":"PATCH","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/notifications/{{notificationId}}/read"}},{"name":"Mark all read","request":{"method":"PATCH","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/notifications/read-all"}},{"name":"Register device","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"pushToken\":\"ExponentPushToken[replace-me]\",\"platform\":\"ANDROID\",\"deviceName\":\"Android phone\"}"},"url":"{{baseUrl}}/notifications/devices"}},{"name":"Remove device","request":{"method":"DELETE","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/notifications/devices/{{deviceId}}"}}]},{"name":"Admin (use ADMIN token)","item":[{"name":"Dashboard","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/admin/dashboard"}},{"name":"Users","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/admin/users?page=1&limit=10"}},{"name":"Update user status","request":{"method":"PATCH","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"status\":\"SUSPENDED\"}"},"url":"{{baseUrl}}/admin/users/{{targetUserId}}/status"}},{"name":"Admin reports","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/admin/reports"}},{"name":"Review report","request":{"method":"PATCH","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"status\":\"RESOLVED\",\"adminComment\":\"Reviewed by administration.\"}"},"url":"{{baseUrl}}/admin/reports/{{reportId}}"}},{"name":"Analytics","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/admin/analytics"}}]}]}
+{
+  "info": {
+    "name": "FlatMate NG - Person 4",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api" },
+    { "key": "token", "value": "PASTE_ACCESS_TOKEN" },
+    { "key": "targetUserId", "value": "PASTE_USER_UUID" },
+    { "key": "reportId", "value": "PASTE_REPORT_UUID" },
+    { "key": "notificationId", "value": "PASTE_NOTIFICATION_UUID" },
+    { "key": "deviceId", "value": "PASTE_DEVICE_UUID" }
+  ],
+  "item": [
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Report user",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"reason\":\"SUSPICIOUS_ACTIVITY\",\"description\":\"The user provided misleading accommodation information.\"}"
+            },
+            "url": "{{baseUrl}}/reports/{{targetUserId}}"
+          }
+        },
+        {
+          "name": "My reports",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/reports/me?page=1&limit=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Blocks",
+      "item": [
+        {
+          "name": "Block user",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/blocks/{{targetUserId}}"
+          }
+        },
+        {
+          "name": "List blocked users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/blocks/me"
+          }
+        },
+        {
+          "name": "Unblock user",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/blocks/{{targetUserId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "List notifications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/notifications"
+          }
+        },
+        {
+          "name": "Mark notification read",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/notifications/{{notificationId}}/read"
+          }
+        },
+        {
+          "name": "Mark all read",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/notifications/read-all"
+          }
+        },
+        {
+          "name": "Register device",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"pushToken\":\"ExponentPushToken[replace-me]\",\"platform\":\"ANDROID\",\"deviceName\":\"Android phone\"}"
+            },
+            "url": "{{baseUrl}}/notifications/devices"
+          }
+        },
+        {
+          "name": "Remove device",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/notifications/devices/{{deviceId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin (use ADMIN token)",
+      "item": [
+        {
+          "name": "Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/dashboard"
+          }
+        },
+        {
+          "name": "Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/users?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Update user status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"status\":\"SUSPENDED\"}" },
+            "url": "{{baseUrl}}/admin/users/{{targetUserId}}/status"
+          }
+        },
+        {
+          "name": "Admin reports",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/reports"
+          }
+        },
+        {
+          "name": "Review report",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"RESOLVED\",\"adminComment\":\"Reviewed by administration.\"}"
+            },
+            "url": "{{baseUrl}}/admin/reports/{{reportId}}"
+          }
+        },
+        {
+          "name": "Analytics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/analytics"
+          }
+        }
+      ]
+    }
+  ]
+}

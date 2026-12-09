@@ -10,8 +10,8 @@
 const path = require("path");
 
 module.exports = {
-    config: path.resolve("sequelize.config.cjs"),
-    "models-path": path.resolve("src/models"),
-    "migrations-path": path.resolve("migrations"),
-    "seeders-path": path.resolve("seeders")
+  config: path.resolve("sequelize.config.cjs"),
+  "models-path": path.resolve("src/models"),
+  "migrations-path": path.resolve("migrations"),
+  "seeders-path": path.resolve("seeders"),
 };

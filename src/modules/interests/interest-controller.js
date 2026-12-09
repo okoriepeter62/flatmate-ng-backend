@@ -1,4 +1,3 @@
-
 import asyncHandler from "../../utils/async-handler.js";
 import { sendSuccess } from "../../utils/api-response.js";
 import {
@@ -13,9 +12,7 @@ export const expressInterest = asyncHandler(async (req, res) => {
 
   return sendSuccess(res, {
     statusCode: 201,
-    message: result.isMutual
-      ? "It's a mutual interest!"
-      : "Interest sent successfully.",
+    message: result.isMutual ? "It's a mutual interest!" : "Interest sent successfully.",
     data: result,
   });
 });

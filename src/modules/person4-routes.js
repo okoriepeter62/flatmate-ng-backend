@@ -16,9 +16,7 @@ const ok = (res, message, data, status = 200) =>
 const admin = [protect, authorizeRoles("ADMIN")];
 
 const isUuid = (value) =>
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
-    value,
-  );
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 
 const validateUuid = (value, field = "ID") => {
   if (!isUuid(value)) {
@@ -192,29 +190,25 @@ router.patch("/notifications/read-all", protect, async (req, res) => {
   return ok(res, "All notifications marked as read", {});
 });
 
-router.patch(
-  "/notifications/:notificationId/read",
-  protect,
-  async (req, res) => {
-    validateUuid(req.params.notificationId, "notification ID");
+router.patch("/notifications/:notificationId/read", protect, async (req, res) => {
+  validateUuid(req.params.notificationId, "notification ID");
 
-    const item = await Notification.findOne({
-      where: {
-        id: req.params.notificationId,
-        userId: req.user.id,
-      },
-    });
+  const item = await Notification.findOne({
+    where: {
+      id: req.params.notificationId,
+      userId: req.user.id,
+    },
+  });
 
-    if (!item) {
-      throw new AppError("Notification not found.", 404);
-    }
+  if (!item) {
+    throw new AppError("Notification not found.", 404);
+  }
 
-    item.readAt = new Date();
-    await item.save();
+  item.readAt = new Date();
+  await item.save();
 
-    return ok(res, "Notification marked as read", item);
-  },
-);
+  return ok(res, "Notification marked as read", item);
+});
 
 router.post("/notifications/devices", protect, async (req, res) => {
   const { pushToken, platform, deviceName } = req.body;
@@ -224,10 +218,7 @@ router.post("/notifications/devices", protect, async (req, res) => {
     !pushToken.trim() ||
     !["IOS", "ANDROID"].includes(platform)
   ) {
-    throw new AppError(
-      "A pushToken and valid platform (IOS or ANDROID) are required.",
-      400,
-    );
+    throw new AppError("A pushToken and valid platform (IOS or ANDROID) are required.", 400);
   }
 
   const [device, created] = await NotificationDevice.findOrCreate({
@@ -241,10 +232,7 @@ router.post("/notifications/devices", protect, async (req, res) => {
   });
 
   if (device.userId !== req.user.id) {
-    throw new AppError(
-      "This device token is already registered to another account.",
-      409,
-    );
+    throw new AppError("This device token is already registered to another account.", 409);
   }
 
   return ok(
@@ -255,26 +243,22 @@ router.post("/notifications/devices", protect, async (req, res) => {
   );
 });
 
-router.delete(
-  "/notifications/devices/:deviceId",
-  protect,
-  async (req, res) => {
-    validateUuid(req.params.deviceId, "device ID");
+router.delete("/notifications/devices/:deviceId", protect, async (req, res) => {
+  validateUuid(req.params.deviceId, "device ID");
 
-    const count = await NotificationDevice.destroy({
-      where: {
-        id: req.params.deviceId,
-        userId: req.user.id,
-      },
-    });
+  const count = await NotificationDevice.destroy({
+    where: {
+      id: req.params.deviceId,
+      userId: req.user.id,
+    },
+  });
 
-    if (!count) {
-      throw new AppError("Device not found.", 404);
-    }
+  if (!count) {
+    throw new AppError("Device not found.", 404);
+  }
 
-    return ok(res, "Device removed", {});
-  },
-);
+  return ok(res, "Device removed", {});
+});
 
 // ADMIN
 
@@ -417,11 +401,7 @@ router.patch("/admin/reports/:reportId", ...admin, async (req, res) => {
     throw new AppError("Invalid report status.", 400);
   }
 
-  if (
-    adminComment !== undefined &&
-    adminComment !== null &&
-    typeof adminComment !== "string"
-  ) {
+  if (adminComment !== undefined && adminComment !== null && typeof adminComment !== "string") {
     throw new AppError("Admin comment must be text.", 400);
   }
 
@@ -441,21 +421,15 @@ router.patch("/admin/reports/:reportId", ...admin, async (req, res) => {
 });
 
 router.get("/admin/analytics", ...admin, async (req, res) => {
-  const [
-    totalUsers,
-    activeUsers,
-    suspendedUsers,
-    totalReports,
-    pendingReports,
-    resolvedReports,
-  ] = await Promise.all([
-    User.count(),
-    User.count({ where: { status: "ACTIVE" } }),
-    User.count({ where: { status: "SUSPENDED" } }),
-    Report.count(),
-    Report.count({ where: { status: "PENDING" } }),
-    Report.count({ where: { status: "RESOLVED" } }),
-  ]);
+  const [totalUsers, activeUsers, suspendedUsers, totalReports, pendingReports, resolvedReports] =
+    await Promise.all([
+      User.count(),
+      User.count({ where: { status: "ACTIVE" } }),
+      User.count({ where: { status: "SUSPENDED" } }),
+      Report.count(),
+      Report.count({ where: { status: "PENDING" } }),
+      Report.count({ where: { status: "RESOLVED" } }),
+    ]);
 
   return ok(res, "Analytics retrieved", {
     users: {

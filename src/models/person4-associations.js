@@ -1,4 +1,3 @@
-
 import User from "./user-model.js";
 import Report from "./report-model.js";
 import Block from "./block-model.js";
@@ -79,9 +78,4 @@ NotificationDevice.belongsTo(User, {
   as: "user",
 });
 
-export {
-  Report,
-  Block,
-  Notification,
-  NotificationDevice,
-};
+export { Report, Block, Notification, NotificationDevice };

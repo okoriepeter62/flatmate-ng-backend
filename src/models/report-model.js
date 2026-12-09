@@ -43,12 +43,7 @@ const Report = sequelize.define(
     },
 
     status: {
-      type: DataTypes.ENUM(
-        "PENDING",
-        "UNDER_REVIEW",
-        "RESOLVED",
-        "DISMISSED",
-      ),
+      type: DataTypes.ENUM("PENDING", "UNDER_REVIEW", "RESOLVED", "DISMISSED"),
       allowNull: false,
       defaultValue: "PENDING",
     },

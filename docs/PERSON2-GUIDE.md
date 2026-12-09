@@ -7,14 +7,14 @@ Everything here is for **Windows PowerShell**, run from the project folder
 
 ## 0. What you are adding
 
-| Folder | What it holds |
-|---|---|
+| Folder                                                                            | What it holds                                                                           |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `src/modules/profiles` `preferences` `lifestyle` `accommodations` `verifications` | The five Person 2 features. They replace the empty placeholder files your team created. |
-| `src/models` | 7 new Sequelize models, plus `person2-associations.js` (the relationships). |
-| `migrations` | 5 migrations that create the tables. |
-| `src/constants/options.js` | Every allowed value (cities, genders, lifestyle answers, ...). |
-| `src/utils`, `src/middlewares/upload-middleware.js`, `src/services` | Helpers, file upload handling, Cloudinary and private file storage. |
-| `scripts/person2-smoke-test.mjs` | Tests every endpoint end to end. |
+| `src/models`                                                                      | 7 new Sequelize models, plus `person2-associations.js` (the relationships).             |
+| `migrations`                                                                      | 5 migrations that create the tables.                                                    |
+| `src/constants/options.js`                                                        | Every allowed value (cities, genders, lifestyle answers, ...).                          |
+| `src/utils`, `src/middlewares/upload-middleware.js`, `src/services`               | Helpers, file upload handling, Cloudinary and private file storage.                     |
+| `scripts/person2-smoke-test.mjs`                                                  | Tests every endpoint end to end.                                                        |
 
 Nothing of Person 1's is edited, except **one small change** to `src/routes/index.js` (step 5).
 
@@ -279,18 +279,18 @@ git pull origin dev
 > The mock API and the API contract disagree in a few places. I built the real endpoints from the
 > contract, and kept the mock's response style. Please confirm, or tell me what to change:
 
-| Area | Mock API | Contract | What I built |
-|---|---|---|---|
-| Profile fields | `firstName`, `lastName`, `age`, `state`, `occupation` | `fullName`, `dateOfBirth`, `phone` | Contract fields. `age` is calculated. There is no `state` or `occupation`. |
-| Profile photos | `profilePhotos` list | not named | `profilePhotos`, uploaded as real files (`photos` field) |
-| Lifestyle values | `kitchenHabits: CLEAN_AS_YOU_GO`, `sleepTime: "10:00 PM"`, any text accepted | examples only | Fixed lists in `src/constants/options.js` (e.g. kitchen `CLEANS_AFTER_USE`, sleep `EARLY/NIGHT/LATE_NIGHT`). Frontend must use these. |
-| Religion | `"Christianity"` | `CHRISTIANITY` | Accepts any casing, stores `CHRISTIANITY` |
-| Listing owner | `userId` | not named | `userId`, plus `owner: { id, fullName }` on the details endpoint |
-| Listing images | JSON `imageUrl` | not specified | Real files (`images` field); returns `{ images: [...] }` |
-| Verification | JSON `documentUrl` | uploaded file | Real file (`document` field); stored privately |
-| Rejection note | `rejectionReason` | `adminComment` | `adminComment` (shown only when REJECTED) |
-| Authentication | `x-mock-user-id` header | JWT | **Real endpoints need the `Authorization: Bearer <token>` header.** The mock header no longer works for these routes. |
-| `GET /api/accommodations` | not in mock | only in the pagination example | Not built. Say if you want it. |
+| Area                      | Mock API                                                                     | Contract                           | What I built                                                                                                                          |
+| ------------------------- | ---------------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Profile fields            | `firstName`, `lastName`, `age`, `state`, `occupation`                        | `fullName`, `dateOfBirth`, `phone` | Contract fields. `age` is calculated. There is no `state` or `occupation`.                                                            |
+| Profile photos            | `profilePhotos` list                                                         | not named                          | `profilePhotos`, uploaded as real files (`photos` field)                                                                              |
+| Lifestyle values          | `kitchenHabits: CLEAN_AS_YOU_GO`, `sleepTime: "10:00 PM"`, any text accepted | examples only                      | Fixed lists in `src/constants/options.js` (e.g. kitchen `CLEANS_AFTER_USE`, sleep `EARLY/NIGHT/LATE_NIGHT`). Frontend must use these. |
+| Religion                  | `"Christianity"`                                                             | `CHRISTIANITY`                     | Accepts any casing, stores `CHRISTIANITY`                                                                                             |
+| Listing owner             | `userId`                                                                     | not named                          | `userId`, plus `owner: { id, fullName }` on the details endpoint                                                                      |
+| Listing images            | JSON `imageUrl`                                                              | not specified                      | Real files (`images` field); returns `{ images: [...] }`                                                                              |
+| Verification              | JSON `documentUrl`                                                           | uploaded file                      | Real file (`document` field); stored privately                                                                                        |
+| Rejection note            | `rejectionReason`                                                            | `adminComment`                     | `adminComment` (shown only when REJECTED)                                                                                             |
+| Authentication            | `x-mock-user-id` header                                                      | JWT                                | **Real endpoints need the `Authorization: Bearer <token>` header.** The mock header no longer works for these routes.                 |
+| `GET /api/accommodations` | not in mock                                                                  | only in the pagination example     | Not built. Say if you want it.                                                                                                        |
 
 Also confirm: rent figures are one fixed period (yearly assumed), 8 images per listing,
 minimum age 18, the document types listed in `options.js`, and Lagos as the only city.
@@ -299,18 +299,18 @@ minimum age 18, the document types listed in `options.js`, and Lagos as the only
 
 ## 13. Troubleshooting
 
-| You see | What it means and what to do |
-|---|---|
-| `Cannot find package 'multer'` | Run `npm install multer cloudinary` (step 3). |
-| `relation "Users" does not exist` | Person 1's migration has not run. Run `npx sequelize-cli db:migrate`. |
-| `relation "Profiles" does not exist` | Your migrations have not run. Step 6. |
-| `Unable to connect to PostgreSQL` | Check `DB_NAME`, `DB_USER`, `DB_PASSWORD` in `.env`, and that Postgres is running. |
-| `sequelize-cli` fails with a "require / ES module" error | Ask Person 1 exactly how they run migrations; the CLI setup is theirs. |
-| Smoke test says `Register failed` | Server not running, or `.env` is missing `JWT_ACCESS_SECRET`. |
-| Photo upload says "Image storage is not configured yet" | Add the three Cloudinary values to `.env` (a free Cloudinary account has them). |
-| `403` on a Room Haver route | The user must pick a role first: `PATCH /api/auth/select-user-type`. |
-| `git push` is rejected | Collaborator access (step 10), or run `git pull origin dev`, then push again. |
-| Merge conflict | Do not guess. Run `git merge --abort` and ask. Files in `src/routes/index.js` and `package.json` are shared. |
+| You see                                                  | What it means and what to do                                                                                 |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `Cannot find package 'multer'`                           | Run `npm install multer cloudinary` (step 3).                                                                |
+| `relation "Users" does not exist`                        | Person 1's migration has not run. Run `npx sequelize-cli db:migrate`.                                        |
+| `relation "Profiles" does not exist`                     | Your migrations have not run. Step 6.                                                                        |
+| `Unable to connect to PostgreSQL`                        | Check `DB_NAME`, `DB_USER`, `DB_PASSWORD` in `.env`, and that Postgres is running.                           |
+| `sequelize-cli` fails with a "require / ES module" error | Ask Person 1 exactly how they run migrations; the CLI setup is theirs.                                       |
+| Smoke test says `Register failed`                        | Server not running, or `.env` is missing `JWT_ACCESS_SECRET`.                                                |
+| Photo upload says "Image storage is not configured yet"  | Add the three Cloudinary values to `.env` (a free Cloudinary account has them).                              |
+| `403` on a Room Haver route                              | The user must pick a role first: `PATCH /api/auth/select-user-type`.                                         |
+| `git push` is rejected                                   | Collaborator access (step 10), or run `git pull origin dev`, then push again.                                |
+| Merge conflict                                           | Do not guess. Run `git merge --abort` and ask. Files in `src/routes/index.js` and `package.json` are shared. |
 
 ---
 

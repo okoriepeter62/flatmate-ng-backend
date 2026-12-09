@@ -107,6 +107,12 @@ Match.belongsTo(User, {
   as: "userTwo",
 });
 
-
-export { User, RefreshToken, EmailVerificationToken, PhoneOtp, PasswordResetToken, Interest, Match};
-
+export {
+  User,
+  RefreshToken,
+  EmailVerificationToken,
+  PhoneOtp,
+  PasswordResetToken,
+  Interest,
+  Match,
+};

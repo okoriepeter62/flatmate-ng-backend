@@ -1,4 +1,3 @@
-
 import { DataTypes } from "sequelize";
 import sequelize from "../config/database.js";
 
@@ -48,7 +47,7 @@ const Block = sequelize.define(
         }
       },
     },
-  }
+  },
 );
 
 export default Block;

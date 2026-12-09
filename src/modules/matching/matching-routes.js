@@ -1,12 +1,7 @@
-
 import express from "express";
 import protect from "../../middlewares/auth-middleware.js";
 
-import {
-  listMatches,
-  viewMatch,
-  viewMatchContact,
-} from "./matching-controller.js";
+import { listMatches, viewMatch, viewMatchContact } from "./matching-controller.js";
 
 const router = express.Router();
 

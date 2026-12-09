@@ -1,4 +1,3 @@
-
 import { Interest, User, Match } from "../../models/associations.js";
 import AppError from "../../utils/app-error.js";
 
@@ -27,37 +26,37 @@ export const sendInterest = async (senderId, receiverId) => {
     status: "INTERESTED",
   });
 
- const mutualInterest = await Interest.findOne({
-  where: {
-    senderId: receiverId,
-    receiverId: senderId,
-    status: "INTERESTED",
-  },
-});
-
-let match = null;
-
-if (mutualInterest) {
-  const [userOneId, userTwoId] = [senderId, receiverId].sort();
-
-  match = await Match.findOne({
-    where: { userOneId, userTwoId },
+  const mutualInterest = await Interest.findOne({
+    where: {
+      senderId: receiverId,
+      receiverId: senderId,
+      status: "INTERESTED",
+    },
   });
 
-  if (!match) {
-    match = await Match.create({
-      userOneId,
-      userTwoId,
-      status: "ACTIVE",
-    });
-  }
-}
+  let match = null;
 
-return {
-  interest,
-  isMutual: Boolean(mutualInterest),
-  match,
-};
+  if (mutualInterest) {
+    const [userOneId, userTwoId] = [senderId, receiverId].sort();
+
+    match = await Match.findOne({
+      where: { userOneId, userTwoId },
+    });
+
+    if (!match) {
+      match = await Match.create({
+        userOneId,
+        userTwoId,
+        status: "ACTIVE",
+      });
+    }
+  }
+
+  return {
+    interest,
+    isMutual: Boolean(mutualInterest),
+    match,
+  };
 
   return {
     interest,
@@ -94,11 +93,13 @@ export const passUser = async (senderId, receiverId) => {
 export const getSentInterests = async (userId) => {
   return Interest.findAll({
     where: { senderId: userId },
-    include: [{
-      model: User,
-      as: "receiver",
-      attributes: ["id", "fullName", "role"],
-    }],
+    include: [
+      {
+        model: User,
+        as: "receiver",
+        attributes: ["id", "fullName", "role"],
+      },
+    ],
     order: [["createdAt", "DESC"]],
   });
 };
@@ -106,11 +107,13 @@ export const getSentInterests = async (userId) => {
 export const getReceivedInterests = async (userId) => {
   return Interest.findAll({
     where: { receiverId: userId },
-    include: [{
-      model: User,
-      as: "sender",
-      attributes: ["id", "fullName", "role"],
-    }],
+    include: [
+      {
+        model: User,
+        as: "sender",
+        attributes: ["id", "fullName", "role"],
+      },
+    ],
     order: [["createdAt", "DESC"]],
   });
 };

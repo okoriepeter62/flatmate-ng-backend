@@ -6,10 +6,7 @@ export const getMatches = async (userId) => {
   return Match.findAll({
     where: {
       status: "ACTIVE",
-      [Op.or]: [
-        { userOneId: userId },
-        { userTwoId: userId },
-      ],
+      [Op.or]: [{ userOneId: userId }, { userTwoId: userId }],
     },
     include: [
       {
@@ -35,10 +32,7 @@ export const getMatchById = async (matchId, userId) => {
     ],
   });
 
-  if (
-    !match ||
-    (match.userOneId !== userId && match.userTwoId !== userId)
-  ) {
+  if (!match || (match.userOneId !== userId && match.userTwoId !== userId)) {
     throw new AppError("Match not found.", 404);
   }
 
@@ -56,8 +50,7 @@ export const getMatchContact = async (matchId, userId) => {
     throw new AppError("Active match not found.", 404);
   }
 
-  const otherUserId =
-    match.userOneId === userId ? match.userTwoId : match.userOneId;
+  const otherUserId = match.userOneId === userId ? match.userTwoId : match.userOneId;
 
   const contact = await User.findByPk(otherUserId, {
     attributes: ["id", "fullName", "email", "phone"],

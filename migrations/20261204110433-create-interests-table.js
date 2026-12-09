@@ -1,4 +1,3 @@
-
 "use strict";
 
 module.exports = {
@@ -59,10 +58,6 @@ module.exports = {
 
   async down(queryInterface) {
     await queryInterface.dropTable("Interests");
-    await queryInterface.sequelize.query(
-      'DROP TYPE IF EXISTS "enum_Interests_status";',
-    );
+    await queryInterface.sequelize.query('DROP TYPE IF EXISTS "enum_Interests_status";');
   },
 };
-
-

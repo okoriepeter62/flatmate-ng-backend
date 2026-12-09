@@ -24,17 +24,11 @@ module.exports = {
   },
 
   async down(queryInterface) {
-    await queryInterface.removeIndex(
-      "Notifications",
-      "notifications_user_created_at_index",
-    );
+    await queryInterface.removeIndex("Notifications", "notifications_user_created_at_index");
 
     await queryInterface.removeIndex("Reports", "reports_status_index");
     await queryInterface.removeIndex("Reports", "reports_reviewed_by_index");
-    await queryInterface.removeIndex(
-      "Reports",
-      "reports_reported_user_id_index",
-    );
+    await queryInterface.removeIndex("Reports", "reports_reported_user_id_index");
     await queryInterface.removeIndex("Reports", "reports_reporter_id_index");
   },
 };

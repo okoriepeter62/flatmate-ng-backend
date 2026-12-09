@@ -1,11 +1,6 @@
-
 import asyncHandler from "../../utils/async-handler.js";
 import { sendSuccess } from "../../utils/api-response.js";
-import {
-  getMatches,
-  getMatchById,
-  getMatchContact,
-} from "./matching-service.js";
+import { getMatches, getMatchById, getMatchContact } from "./matching-service.js";
 
 export const listMatches = asyncHandler(async (req, res) => {
   const matches = await getMatches(req.user.id);

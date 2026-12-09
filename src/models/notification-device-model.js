@@ -1,4 +1,3 @@
-
 import { DataTypes } from "sequelize";
 import sequelize from "../config/database.js";
 
@@ -37,7 +36,7 @@ const NotificationDevice = sequelize.define(
   {
     tableName: "NotificationDevices",
     timestamps: true,
-  }
+  },
 );
 
 export default NotificationDevice;
