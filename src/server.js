@@ -1,4 +1,3 @@
-
 /**
  * Project: Flatmate NG
  * Developer: Person 1
@@ -26,7 +25,6 @@ const startServer = async () => {
     server.on("error", (error) => {
       console.error("HTTP server error:", error.message);
     });
-
   } catch (error) {
     console.error("Failed to start server:", error.message);
     process.exitCode = 1;
